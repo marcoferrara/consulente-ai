@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenute Ichnos — Export Intelligence Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== CSS VARIABLES ==================== */
+    :root {
+      --bg-deepest:    #080205;
+      --bg-deep:       #0f060a;
+      --bg-card:       #160c10;
+      --bg-card-hover: #1e1014;
+      --bg-card-active:#211318;
+      --bg-glass:      rgba(255,255,255,0.03);
+      --gold:          #C8A540;
+      --gold-dim:      #8a6f2a;
+      --gold-glow:     rgba(200,165,64,0.15);
+      --cream:         #F0E5CC;
+      --cream-dim:     #c4b598;
+      --wine-red:      #7C2D3E;
+      --wine-light:    #a33d52;
+      --text-sec:      #8B7355;
+      --text-muted:    #4a3d30;
+      --border-dark:   rgba(200,165,64,0.12);
+      --border-gold:   rgba(200,165,64,0.45);
+      --green:         #3d7a4a;
+      --orange:        #9a5f1a;
+      --red-alert:     #7c2020;
+      --sidebar-w:     280px;
+      --radius:        8px;
+      --transition:    0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ==================== RESET & BASE ==================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-deepest);
+      color: var(--cream);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.65;
+      overflow: hidden;
+    }
+
+    ::selection { background: var(--gold-glow); color: var(--gold); }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+    /* ==================== LAYOUT ==================== */
+    .layout {
+      display: grid;
+      grid-template-rows: 52px 1fr;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      height: 100vh;
+    }
+
+    /* ==================== HEADER ==================== */
+    header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      border-bottom: 1px solid var(--border-dark);
+      background: var(--bg-deep);
+      position: relative;
+      z-index: 10;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+
+    .header-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+    }
+
+    .header-brand span {
+      color: var(--gold);
+    }
+
+    .header-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--text-sec);
+      border: 1px solid var(--border-dark);
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px rgba(61,122,74,0.8);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ==================== SIDEBAR ==================== */
+    aside {
+      background: var(--bg-deep);
+      border-right: 1px solid var(--border-dark);
+      overflow-y: auto;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sidebar-identity {
+      text-align: center;
+      padding-bottom: 24px;
+    }
+
+    .sidebar-winery {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.1;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-founded {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-sec);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .sidebar-location {
+      font-family: 'Source Serif 4', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--text-sec);
+      margin-top: 6px;
+    }
+
+    .divider-gold {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      margin: 2px 0;
+    }
+
+    .sidebar-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* ==================== WINE CARDS (SIDEBAR) ==================== */
+    .wine-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wine-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wine-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--gold-dim);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .wine-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-gold);
+      transform: translateX(2px);
+    }
+
+    .wine-card:hover::before { opacity: 1; }
+
+    .wine-card.active {
+      background: var(--bg-card-active);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(200,165,64,0.1), inset 0 0 20px rgba(200,165,64,0.03);
+    }
+
+    .wine-card.active::before { opacity: 1; background: var(--gold); }
+
+    .wine-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+
+    .wine-card-vintage {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .wine-card-doc {
+      font-size: 11px;
+      color: var(--text-sec);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .wine-card-price {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wine-card-price-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .wine-card-market {
+      display: flex;
+      gap: 3px;
+    }
+
+    .flag-chip {
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    /* ==================== SIDEBAR STATS ==================== */
+    .sidebar-stats {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 12px 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+    }
+
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ==================== MAIN AREA ==================== */
+    main {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== TABS ==================== */
+    .tab-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border-dark);
+      background: var(--bg-deep);
+      padding: 0 32px;
+      gap: 0;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .tab-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      color: var(--text-sec);
+      background: none;
+      border: none;
+      padding: 16px 24px;
+      cursor: pointer;
+      position: relative;
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 20px; right: 20px;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .tab-btn:hover { color: var(--cream-dim); }
+    .tab-btn.active { color: var(--gold); }
+    .tab-btn.active::after { transform: scaleX(1); }
+
+    .tab-content {
+      display: none;
+      padding: 28px 32px;
+      flex: 1;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== CARDS ==================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+
+    .card-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-dark);
+    }
+
+    /* ==================== TWO-COL LAYOUT ==================== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1200px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      padding: 10px 24px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg-deepest);
+    }
+
+    .btn-primary:hover {
+      background: var(--cream);
+      box-shadow: 0 4px 20px rgba(200,165,64,0.3);
+    }
+
+    .btn-primary:disabled {
+      background: var(--gold-dim);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-sec);
+      border: 1px solid var(--border-dark);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-gold);
+      color: var(--cream);
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 7px 16px;
+    }
+
+    /* ==================== MARKET TOGGLE ==================== */
+    .market-toggle {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-deepest);
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border-dark);
+      width: fit-content;
+    }
+
+    .market-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      padding: 7px 18px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      cursor: pointer;
+      transition: all var(--transition);
+      letter-spacing: 0.05em;
+    }
+
+    .market-btn.active {
+      background: var(--bg-card-active);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+    }
+
+    /* ==================== TAB 1 — LOCALIZE ==================== */
+    .localize-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tasting-note-block {
+      margin-bottom: 12px;
+    }
+
+    .tasting-note-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--gold-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .tasting-note-text {
+      font-size: 13px;
+      color: var(--cream-dim);
+      line-height: 1.7;
+    }
+
+    .wine-meta-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 12px;
+    }
+
+    .wine-meta-item:last-child { border-bottom: none; }
+
+    .wine-meta-key {
+      color: var(--text-sec);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .wine-meta-val {
+      color: var(--cream);
+      text-align: right;
+      max-width: 55%;
+    }
+
+    /* Localized output */
+    .localize-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 280px;
+      text-align: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .localize-placeholder-icon {
+      font-size: 32px;
+      opacity: 0.4;
+    }
+
+    .localize-placeholder-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--text-sec);
+    }
+
+    .localize-output { display: none; }
+    .localize-output.visible { display: block; }
+
+    .output-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .output-tagline {
+      font-family: 'Source Serif 4', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .output-section-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin: 14px 0 6px;
+    }
+
+    .output-text {
+      font-size: 13px;
+      color: var(--cream-dim);
+      line-height: 1.75;
+    }
+
+    .tech-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tech-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--cream-dim);
+      line-height: 1.5;
+    }
+
+    .tech-highlights li::before {
+      content: '→';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .label-copy-box {
+      background: var(--bg-deepest);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--cream);
+      line-height: 1.5;
+    }
+
+    /* ==================== TAB 2 — NEWSLETTER ==================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+    }
+
+    .form-input, .form-select {
+      background: var(--bg-deepest);
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 9px 12px;
+      color: var(--cream);
+      font-family: 'Source Serif 4', serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color var(--transition);
+      width: 100%;
+    }
+
+    .form-input::placeholder { color: var(--text-muted); }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--border-gold);
+    }
+
+    .form-select option {
+      background: var(--bg-deep);
+      color: var(--cream);
+    }
+
+    /* Newsletter preview */
+    .newsletter-preview {
+      background: #1a1015;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .newsletter-preview-header {
+      background: var(--bg-deepest);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .email-subject {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--cream);
+    }
+
+    .email-preheader {
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .newsletter-preview-body {
+      padding: 24px 28px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 14px;
+      color: var(--cream-dim);
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    .newsletter-preview-body strong, .newsletter-preview-body b {
+      color: var(--cream);
+      font-weight: 400;
+    }
+
+    .newsletter-preview-footer {
+      padding: 16px 28px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cta-preview {
+      background: var(--wine-red);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 4px;
+      border: none;
+      letter-spacing: 0.06em;
+    }
+
+    /* ==================== TAB 3 — INTELLIGENCE ==================== */
+    .intel-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1200px) {
+      .intel-layout { grid-template-columns: 1fr; }
+    }
+
+    .reviews-feed {
+      max-height: 560px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      transition: border-color var(--transition);
+    }
+
+    .review-item:hover { border-color: var(--border-gold); }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .review-flag { font-size: 15px; }
+
+    .review-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      color: var(--cream);
+      font-size: 14px;
+    }
+
+    .review-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .review-text {
+      font-size: 12px;
+      color: var(--cream-dim);
+      line-height: 1.65;
+    }
+
+    /* Sentiment output */
+    .sentiment-output { display: none; }
+    .sentiment-output.visible { display: flex; flex-direction: column; gap: 20px; }
+
+    .sentiment-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 300px;
+      gap: 12px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Gauge */
+    .gauge-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+    }
+
+    .gauge-svg {
+      transform: rotate(-90deg);
+    }
+
+    .gauge-track {
+      fill: none;
+      stroke: var(--bg-deepest);
+      stroke-width: 14;
+    }
+
+    .gauge-fill {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-dasharray: 352;
+      stroke-dashoffset: 352;
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
+      filter: drop-shadow(0 0 6px rgba(200,165,64,0.5));
+    }
+
+    .gauge-label {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .gauge-score {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .gauge-max {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .gauge-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* Themes */
+    .theme-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .theme-item {
+      background: var(--bg-deepest);
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+
+    .theme-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .theme-name {
+      font-size: 12px;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+
+    .theme-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .theme-quote {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+
+    .theme-quote::before { content: '"'; }
+    .theme-quote::after  { content: '"'; }
+
+    .theme-item.negative .theme-name { color: #d4807a; }
+    .theme-item.negative .theme-count { color: #d4807a; }
+
+    /* Insights */
+    .insight-item {
+      background: var(--bg-deepest);
+      border-radius: 4px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .priority-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      height: fit-content;
+      flex-shrink: 0;
+    }
+
+    .priority-alta  { background: var(--red-alert);  color: #f4a5a5; border: 1px solid rgba(244,165,165,0.3); }
+    .priority-media { background: var(--orange);      color: #f4c97a; border: 1px solid rgba(244,201,122,0.3); }
+    .priority-bassa { background: var(--green);       color: #8fd49a; border: 1px solid rgba(143,212,154,0.3); }
+
+    .insight-content { flex: 1; }
+
+    .insight-text {
+      font-size: 12px;
+      color: var(--cream-dim);
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .insight-action {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--gold-dim);
+      line-height: 1.5;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .insight-action::before {
+      content: '▸ ';
+      color: var(--gold);
+    }
+
+    /* Market split */
+    .market-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .market-split-item {
+      text-align: center;
+      background: var(--bg-deepest);
+      border-radius: 4px;
+      padding: 10px 8px;
+    }
+
+    .market-split-flag { font-size: 18px; }
+
+    .market-split-score {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .market-split-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Keywords */
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .keyword-chip {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--cream-dim);
+      background: var(--bg-deepest);
+      border: 1px solid var(--border-dark);
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==================== LOADING SKELETON ==================== */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position:  200% 0; }
+    }
+
+    .skeleton-line {
+      height: 14px;
+      margin-bottom: 8px;
+    }
+
+    .skeleton-line.short { width: 40%; }
+    .skeleton-line.medium { width: 70%; }
+    .skeleton-line.long { width: 95%; }
+    .skeleton-line.title { height: 24px; width: 60%; }
+
+    .loading-container {
+      display: none;
+    }
+
+    .loading-container.visible {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ==================== TOAST ==================== */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      color: var(--cream-dim);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+      max-width: 320px;
+    }
+
+    .toast.error {
+      border-color: rgba(124,45,62,0.6);
+      color: #f4a5a5;
+      background: rgba(124,45,62,0.2);
+    }
+
+    .toast.success {
+      border-color: rgba(61,122,74,0.6);
+      color: #8fd49a;
+      background: rgba(61,122,74,0.15);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to   { opacity: 0; }
+    }
+
+    /* ==================== MISC ==================== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--cream);
+    }
+
+    .intel-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+
+    hr.divider-sm {
+      border: none;
+      border-top: 1px solid var(--border-dark);
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-brand">
+      <span>Tenute</span> Ichnos
+    </div>
+    <div class="header-badge">Export Intelligence Suite</div>
+    <div class="header-status">
+      <div class="status-dot"></div>
+      API · localhost:8002
+    </div>
+  </header>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside>
+    <div class="sidebar-identity">
+      <div class="sidebar-winery">Tenute<br>Ichnos</div>
+      <div class="sidebar-founded">Est. 1932</div>
+      <div class="sidebar-location">Jerzu, Ogliastra — Sardegna</div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <div>
+      <div class="sidebar-section-label">Vini in Portfolio</div>
+      <div class="wine-cards" id="wine-cards-list">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <div class="sidebar-stats">
+      <div class="stat-item">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Mercati</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">−90%</div>
+        <div class="stat-label">Costi</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">120K</div>
+        <div class="stat-label">Bottiglie</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+    <!-- Tab bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="localize">Localizzazione</button>
+      <button class="tab-btn" data-tab="newsletter">Newsletter B2B</button>
+      <button class="tab-btn" data-tab="intelligence">Intelligence Recensioni</button>
+    </div>
+
+    <!-- ===== TAB 1: LOCALIZZAZIONE ===== -->
+    <div class="tab-content active" id="tab-localize">
+      <div class="localize-controls">
+        <div class="market-toggle">
+          <button class="market-btn active" data-market="usa">🇺🇸 USA</button>
+          <button class="market-btn" data-market="germany">🇩🇪 Germania</button>
+        </div>
+        <button class="btn btn-primary" id="btn-localize">
+          Adatta per questo mercato
+        </button>
+      </div>
+
+      <div class="two-col">
+        <!-- Left: original IT sheet -->
+        <div class="card" id="original-sheet">
+          <div class="card-label">Scheda Originale · IT</div>
+          <div id="original-content">
+            <p style="color:var(--text-muted); font-style:italic; font-size:13px;">Seleziona un vino dalla sidebar per visualizzare la scheda tecnica originale.</p>
+          </div>
+        </div>
+
+        <!-- Right: localized output -->
+        <div class="card">
+          <div class="card-label" id="localize-output-label">Output Localizzato</div>
+
+          <!-- Loading -->
+          <div class="loading-container" id="localize-loading">
+            <div class="skeleton skeleton-line title"></div>
+            <div class="skeleton skeleton-line medium" style="height:18px;"></div>
+            <div style="height:10px;"></div>
+            <div class="skeleton skeleton-line long"></div>
+            <div class="skeleton skeleton-line long"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div style="height:10px;"></div>
+            <div class="skeleton skeleton-line long"></div>
+            <div class="skeleton skeleton-line long"></div>
+            <div class="skeleton skeleton-line medium"></div>
+          </div>
+
+          <!-- Placeholder -->
+          <div class="localize-placeholder" id="localize-placeholder">
+            <div class="localize-placeholder-icon">◈</div>
+            <div class="localize-placeholder-text">Seleziona un mercato<br>e avvia la localizzazione</div>
+          </div>
+
+          <!-- Actual output -->
+          <div class="localize-output" id="localize-output">
+            <div class="output-title" id="out-title"></div>
+            <div class="output-tagline" id="out-tagline"></div>
+
+            <div class="output-section-title">NOTE DI DEGUSTAZIONE</div>
+            <div class="output-text" id="out-tasting"></div>
+
+            <div class="output-section-title">STORYTELLING</div>
+            <div class="output-text" id="out-story"></div>
+
+            <div class="output-section-title">ABBINAMENTI GASTRONOMICI</div>
+            <div class="output-text" id="out-food"></div>
+
+            <div class="output-section-title">SCHEDA ETICHETTA</div>
+            <div class="label-copy-box" id="out-label"></div>
+
+            <div class="output-section-title">HIGHLIGHTS TECNICI</div>
+            <ul class="tech-highlights" id="out-tech"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 2: NEWSLETTER ===== -->
+    <div class="tab-content" id="tab-newsletter">
+      <div class="two-col">
+        <!-- Form -->
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-label">Configurazione Campagna</div>
+            <div class="form-grid">
+              <div class="form-group" style="grid-column:1/-1;">
+                <label class="form-label">Nome importatore</label>
+                <input class="form-input" id="nl-importer" type="text" placeholder="es. Pacific Wine Imports LLC" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tono</label>
+                <select class="form-select" id="nl-tone">
+                  <option value="formal">Formale</option>
+                  <option value="warm">Caldo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Occasione</label>
+                <select class="form-select" id="nl-occasion">
+                  <option value="catalog">Presentazione Catalogo</option>
+                  <option value="harvest">Harvest Announcement</option>
+                  <option value="seasonal">Offerta Stagionale</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:14px;">
+              <div class="form-label" style="margin-bottom:8px;">Mercato target</div>
+              <div class="market-toggle">
+                <button class="market-btn active" data-nl-market="usa">🇺🇸 USA</button>
+                <button class="market-btn" data-nl-market="germany">🇩🇪 Germania</button>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btn-newsletter">
+              Genera Newsletter
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div>
+          <!-- Loading -->
+          <div class="loading-container" id="nl-loading">
+            <div class="skeleton skeleton-line title" style="height:20px; width:80%;"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div style="height:12px;"></div>
+            <div class="skeleton skeleton-line long"></div>
+            <div class="skeleton skeleton-line long"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div style="height:8px;"></div>
+            <div class="skeleton skeleton-line long"></div>
+            <div class="skeleton skeleton-line medium"></div>
+          </div>
+
+          <div id="nl-placeholder" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:280px; gap:12px; text-align:center; color:var(--text-muted);">
+            <div style="font-size:28px; opacity:0.4;">✉</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:16px; font-style:italic; color:var(--text-sec);">Compila il form e genera<br>la tua newsletter B2B</div>
+          </div>
+
+          <div class="newsletter-preview" id="nl-preview" style="display:none;">
+            <div class="newsletter-preview-header">
+              <div class="email-subject" id="nl-subject"></div>
+              <div class="email-preheader" id="nl-preheader"></div>
+            </div>
+            <div class="newsletter-preview-body" id="nl-body"></div>
+            <div class="newsletter-preview-footer">
+              <button class="cta-preview" id="nl-cta-display"></button>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-nl">Copia testo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 3: INTELLIGENCE ===== -->
+    <div class="tab-content" id="tab-intelligence">
+      <div class="intel-controls">
+        <button class="btn btn-primary" id="btn-sentiment">
+          Analizza Recensioni
+        </button>
+      </div>
+
+      <div class="intel-layout">
+        <!-- Left: reviews feed -->
+        <div>
+          <div class="section-header">
+            <div class="section-title">Recensioni · <span id="reviews-count" style="color:var(--text-sec); font-weight:300;">—</span></div>
+          </div>
+          <div class="reviews-feed" id="reviews-feed">
+            <p style="color:var(--text-muted); font-size:13px; font-style:italic;">Seleziona un vino dalla sidebar per visualizzare le recensioni.</p>
+          </div>
+        </div>
+
+        <!-- Right: sentiment analysis -->
+        <div>
+          <!-- Loading -->
+          <div class="loading-container" id="sentiment-loading">
+            <div class="skeleton" style="height:140px; width:140px; margin:0 auto; border-radius:50%;"></div>
+            <div style="height:12px;"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line long"></div>
+            <div class="skeleton skeleton-line short"></div>
+          </div>
+
+          <!-- Placeholder -->
+          <div id="sentiment-placeholder" class="sentiment-placeholder">
+            <div style="font-size:28px; opacity:0.4;">◉</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:16px; font-style:italic; color:var(--text-sec);">Analisi AI del sentiment<br>e insight di produzione</div>
+          </div>
+
+          <!-- Output -->
+          <div class="sentiment-output" id="sentiment-output">
+            <!-- Gauge -->
+            <div class="card" style="padding:16px;">
+              <div class="card-label">Score Complessivo</div>
+              <div class="gauge-container">
+                <div class="gauge-wrap">
+                  <svg class="gauge-svg" width="140" height="140" viewBox="0 0 140 140">
+                    <circle class="gauge-track" cx="70" cy="70" r="56"/>
+                    <circle class="gauge-fill" id="gauge-fill" cx="70" cy="70" r="56"/>
+                  </svg>
+                  <div class="gauge-label">
+                    <div class="gauge-score" id="gauge-score">—</div>
+                    <div class="gauge-max">/10</div>
+                  </div>
+                </div>
+                <div class="gauge-title">Sentiment Score</div>
+              </div>
+
+              <!-- Market split -->
+              <hr class="divider-sm">
+              <div class="card-label">Split per Mercato</div>
+              <div class="market-split">
+                <div class="market-split-item">
+                  <div class="market-split-flag">🇺🇸</div>
+                  <div class="market-split-score" id="ms-usa">—</div>
+                  <div class="market-split-label">USA</div>
+                </div>
+                <div class="market-split-item">
+                  <div class="market-split-flag">🇩🇪</div>
+                  <div class="market-split-score" id="ms-de">—</div>
+                  <div class="market-split-label">DE</div>
+                </div>
+                <div class="market-split-item">
+                  <div class="market-split-flag">🇮🇹</div>
+                  <div class="market-split-score" id="ms-it">—</div>
+                  <div class="market-split-label">IT</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Positive themes -->
+            <div class="card">
+              <div class="card-label">Temi Positivi</div>
+              <div class="theme-list" id="positive-themes"></div>
+            </div>
+
+            <!-- Negative themes -->
+            <div class="card">
+              <div class="card-label">Temi Negativi</div>
+              <div class="theme-list" id="negative-themes"></div>
+            </div>
+
+            <!-- Production insights -->
+            <div class="card">
+              <div class="card-label">Insight di Produzione</div>
+              <div style="display:flex; flex-direction:column; gap:10px;" id="production-insights"></div>
+            </div>
+
+            <!-- Keywords -->
+            <div class="card">
+              <div class="card-label">Top Keywords</div>
+              <div class="keywords" id="top-keywords"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<script>
+  const API = 'http://localhost:8002';
+
+  // ===== STATE =====
+  let wines = [];
+  let selectedWineId = null;
+  let localizeMarket = 'usa';
+  let nlMarket = 'usa';
+  let currentReviews = [];
+  let nlData = null;
+
+  // ===== LOCAL DATA FOR OFFLINE/STATIC MODE =====
+  const LOCAL_DB = {
+    "winery": {
+      "name": "Tenute Ichnos",
+      "location": "Jerzu, Ogliastra – Sardegna",
+      "founded": 1932,
+      "hectares": 45,
+      "annual_bottles": 120000,
+      "bio": "Produttori di vini autoctoni sardi da quattro generazioni nel cuore dell'Ogliastra, una delle cinque Blue Zone mondiali.",
+      "certifications": ["SQNPI – Agricoltura Integrata", "Demeter in conversione"],
+      "altitude_range_m": "350–620",
+      "soil": "Granito ogliastrese antico, povero e ben drenato",
+      "climate": "Mediterraneo con influenze interne, escursioni termiche notturne di 15–18°C"
+    },
+    "wines": [
+      {
+        "id": "cannonau_riserva",
+        "name": "Antico",
+        "full_name": "Cannonau di Sardegna DOC Riserva \"Antico\"",
+        "grape": "Cannonau (Grenache Noir) 100%",
+        "denomination": "Cannonau di Sardegna DOC Riserva",
+        "vintage": 2019,
+        "alcohol": 14.5,
+        "trade_price_eur": 18.50,
+        "bottles_produced": 8000,
+        "target_markets": ["usa", "germany"],
+        "vine_age_years": 45,
+        "yield_hl_ha": 28,
+        "harvest": "Prima settimana di ottobre, vendemmia manuale in cassette da 20 kg",
+        "vinification": "Fermentazione in acciaio inox a temperatura controllata (26–28°C), macerazione sulle bucce 18 giorni con rimontaggi quotidiani. Affinamento 18 mesi in barrique di rovere francese (30% nuovo) + 12 mesi in bottiglia.",
+        "tasting_notes_it": {
+          "color": "Rosso rubino profondo con riflessi granati, consistente e brillante alla luce.",
+          "nose": "Bouquet complesso ed evoluto: apertura su more selvatiche, mirto e carrube sarde. Seguono note speziate di pepe nero, chiodi di granofano e tabacco dolce. Sottofondo di cuoio morbido, macchia mediterranea e un tocco di liquirizia nera.",
+          "palate": "Ingresso pieno e avvolgente, tannini fitti ma setosi, ben integrati dopo l'affinamento. Acidità vivace che sorregge la struttura. Frutto maturo di prugna e ciliegia nera in confettura, con ritorno di spezie dolci e una leggera nota balsamica. Lunga persistenza.",
+          "finish": "Finale lunghissimo (oltre 15 secondi), sapido e leggermente ammandorlato, con eco di cacao amaro e menta selvatica."
+        },
+        "serving": {
+          "temp_celsius": "16–18",
+          "decanting_min": 45,
+          "glass": "Bordeaux ampio"
+        },
+        "aging_potential_years": 15,
+        "food_pairing_it": "Agnello arrosto al mirto, pecorino stagionato sardo, cinghiale in umido, formaggi erborinati."
+      },
+      {
+        "id": "vermentino_docg",
+        "name": "Alios",
+        "full_name": "Vermentino di Gallura DOCG \"Alios\"",
+        "grape": "Vermentino 100%",
+        "denomination": "Vermentino di Gallura DOCG",
+        "vintage": 2022,
+        "alcohol": 13.0,
+        "trade_price_eur": 14.00,
+        "bottles_produced": 15000,
+        "target_markets": ["usa", "germany"],
+        "vine_age_years": 22,
+        "yield_hl_ha": 45,
+        "harvest": "Fine agosto – inizio settembre, raccolta notturna per preservare gli aromi",
+        "vinification": "Pressatura soffice, fermentazione a freddo (14–16°C) in acciaio inox con lieviti selezionati autoctoni. 4 mesi sui lieviti fini con bâtonnage settimanale. Imbottigliamento precoce per preservare la freschezza.",
+        "tasting_notes_it": {
+          "color": "Giallo paglierino luminoso con riflessi verdolini vivaci.",
+          "nose": "Fresco e aromatico: esplosione di agrumi (pompelmo, cedro, bergamotto), fiori di ginestra e mandorlo in fiore. Con l'ossigenazione emergono note di erbe aromatiche del Mediterraneo (timo, finocchietto selvatico) e una caratteristica mineralità salmastra.",
+          "palate": "Attacco fresco e vivace, grande sapidità tipica del Vermentino di Gallura. Corpo medio-pieno, struttura supportata da buona acidità. Frutto bianco (pesca bianca, pera williams) e note di scorza di limone. Leggermente ammandorlato nel finale.",
+          "finish": "Finale fresco, sapido, con lunga persistenza aromatica su note iodate e minerali. Tipica vena amarognola del vitigno."
+        },
+        "serving": {
+          "temp_celsius": "10–12",
+          "decanting_min": 0,
+          "glass": "Calice per bianchi medio-ampio"
+        },
+        "aging_potential_years": 4,
+        "food_pairing_it": "Bottarga di muggine, aragoste e crostacei sardi, sushi e crudi di mare, formaggi freschi di capra."
+      },
+      {
+        "id": "carignano_doc",
+        "name": "Mastio",
+        "full_name": "Carignano del Sulcis DOC \"Mastio\"",
+        "grape": "Carignano (Carignan) 100%",
+        "denomination": "Carignano del Sulcis DOC",
+        "vintage": 2020,
+        "alcohol": 13.5,
+        "trade_price_eur": 16.50,
+        "bottles_produced": 6000,
+        "target_markets": ["germany"],
+        "vine_age_years": 60,
+        "yield_hl_ha": 22,
+        "harvest": "Seconda metà di settembre, selezione manuale di grappoli da viti alberello centenarie",
+        "vinification": "Fermentazione in cemento vetrificato, macerazione 14 giorni a temperatura spontanea. Affinamento 12 mesi in botti grandi di rovere di Slavonia (50 hl) + 8 mesi bottiglia.",
+        "tasting_notes_it": {
+          "color": "Rosso rubino vivo, luminoso, con riflessi purpurei intensi.",
+          "nose": "Frutto rosso fresco dominante (mora, mirtillo, lampone maturo) con sfumature floreali di viola e lavanda. Note di macchia mediterranea (lentisco, cisto), pepe bianco e una delicata mineralità ferrosa che rimanda al suolo vulcanico del Sulcis.",
+          "palate": "Sorso elegante e dinamico, tannini vivi ma levigati dall'età delle viti. Acidità gustosa e integrata. Frutto croccante che porta freschezza. Medio-corpo con bella tensione gustativa. Note di melograno, fragola matura e spezie lievi.",
+          "finish": "Finale fresco e sapido, persistente su note di frutto rosso e terra bagnata. Grande bevibilità nonostante la complessità."
+        },
+        "serving": {
+          "temp_celsius": "15–17",
+          "decanting_min": 20,
+          "glass": "Borgogna o Pinot Noir"
+        },
+        "aging_potential_years": 10,
+        "food_pairing_it": "Maialetto sardo arrosto, pasta al ragù di maiale, salumi artigianali, formaggi semi-stagionati."
+      }
+    ],
+    "reviews": {
+      "cannonau_riserva": [
+        {
+          "id": "can_rev_001",
+          "platform": "Vivino",
+          "author": "Robert M.",
+          "country": "usa",
+          "flag": "🇺🇸",
+          "rating": 4.6,
+          "date": "2024-03-15",
+          "text": "Absolutely stunning Cannonau. I paired this with a dry-aged ribeye at our neighborhood steakhouse and it was a revelation. The wine has this incredible depth — dark berries, leather, a hint of Mediterranean herbs. My friends kept asking what this 'secret Italian wine' was. At this price point it absolutely destroys many Napa Cabs I pay twice as much for. Buying a case immediately."
+        },
+        {
+          "id": "can_rev_002",
+          "platform": "Vivino",
+          "author": "Jennifer L.",
+          "country": "usa",
+          "flag": "🇺🇸",
+          "rating": 4.4,
+          "date": "2024-01-28",
+          "text": "Found this gem at a small Italian wine shop in Brooklyn. The backstory is fascinating — wine from one of the world's Blue Zones! You can taste the ancient land in every sip. Opened it for a Sunday BBQ brisket and everyone was blown away. Big, bold, structured but not overwhelming. Would love to see more info in English on the label though — had to look everything up."
+        },
+        {
+          "id": "can_rev_003",
+          "platform": "Vivino",
+          "author": "Michael T.",
+          "country": "usa",
+          "flag": "🇺🇸",
+          "rating": 3.8,
+          "date": "2023-11-10",
+          "text": "Good wine, no question. Dark fruit, earthy, warming. My issue is that the oak is slightly too dominant for my taste — it somewhat muffles the terroir character that I know Sardinian Cannonau can express. I'd love a version with a bit less barrel influence. That said, paired with lamb chops it really showed its potential. Will try again with more decanting time."
+        },
+        {
+          "id": "can_rev_004",
+          "platform": "Vivino",
+          "author": "Klaus-Dieter H.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.7,
+          "date": "2024-02-20",
+          "text": "Außergewöhnliche Qualität für diesen Preis. Die Tanninstruktur ist dicht und fest, aber gut integriert — vergleichbar mit einem großen Châteauneuf-du-Pape, jedoch mit unverkennbarer mediterraner Eigenheit. Die Mineralität des granitischen Ogliastra-Bodens ist deutlich spürbar. Lagerpotenzial schätze ich auf 10–12 Jahre problemlos."
+        },
+        {
+          "id": "can_rev_005",
+          "platform": "Vivino",
+          "author": "Sabine W.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.5,
+          "date": "2023-12-05",
+          "text": "Ein Wein mit echter Persönlichkeit. Die Komplexität is beeindruckend: dunkle Beeren, Lakritze, Tabak und eine subtile Würze. Das Etikett wirkt leider etwas veraltet — hier könnte die Tenute Ichnos modernisieren, um im deutschen Fachhandel besser zu kommunizieren. Der Wein verdient ein zeitgemäßes Design."
+        },
+        {
+          "id": "can_rev_006",
+          "platform": "Vivino",
+          "author": "Thomas B.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.2,
+          "date": "2024-04-01",
+          "text": "Solide Riserva mit guter Tiefe. Die 18 Monate Barrique sind am Gaumen spürbar — Röstaromen und Vanille sind präsent, aber noch leicht dominant. In 2–3 Jahren wird dieser Wein sicher besser integriert sein. Gutes Preis-Leistungs-Verhältnis im Vergleich zu Produkten aus der Toskana o del Piemont."
+        },
+        {
+          "id": "can_rev_007",
+          "platform": "Vivino",
+          "author": "Lucia M.",
+          "country": "italy",
+          "flag": "🇮🇹",
+          "rating": 4.8,
+          "date": "2024-01-05",
+          "text": "Da ogliastrina doc, questo vino mi riporta a casa ogni volta. È il Cannonau che vorrei che tutto il mondo conno-scesse: profondo, austero, con quella sapidità marina che solo il granito ogliastrese sa dare. Invecchia magnificamente, ho aperto una bottiglia del 2016 il mese scorso ed era ancora in ottima forma. Tenute Ichnos è una delle cantine più serie dell'isola. Bravi."
+        },
+        {
+          "id": "can_rev_008",
+          "platform": "Vivino",
+          "author": "Sara P.",
+          "country": "italy",
+          "flag": "🇮🇹",
+          "rating": 4.3,
+          "date": "2023-10-18",
+          "text": "Grande Cannonau. Abbinamento perfetto con l'agnello al forno della domenica. Leggermente più barricato rispetto a qualche annata fa, spero tengano d'occhio l'equilibrio. Il legno non deve mai coprire il terroir unico di questo vino. Il 2017 era perfetto. Resto comunque un fan fedele."
+        }
+      ],
+      "vermentino_docg": [
+        {
+          "id": "ver_rev_001",
+          "platform": "Vivino",
+          "author": "Ashley R.",
+          "country": "usa",
+          "flag": "🇺🇸",
+          "rating": 4.5,
+          "date": "2024-04-10",
+          "text": "This white wine is unlike anything I've had from Italy. Crisp, bright, with a salty mineral finish that reminds me of sea spray. Paired it with grilled shrimp and a light ceviche at our summer cookout and it was perfect. Honestly could drink this all day. The aroma alone — citrus, white flowers, wild herbs — transports you to the Mediterranean coast. A must-buy for seafood lovers."
+        },
+        {
+          "id": "ver_rev_002",
+          "platform": "Vivino",
+          "author": "David K.",
+          "country": "usa",
+          "flag": "🇺🇸",
+          "rating": 4.3,
+          "date": "2024-02-14",
+          "text": "Valentines dinner wine! We had it with a beautiful seafood tower and it was spectacular. The wine has real personality — not just another generic Italian white. Expressive nose, great acidity, and that slightly bitter almond finish is unique. My only note: could use tasting notes in English directly on the bottle."
+        },
+        {
+          "id": "ver_rev_003",
+          "platform": "Vivino",
+          "author": "Maria S.",
+          "country": "usa",
+          "flag": "🇺🇸",
+          "rating": 3.9,
+          "date": "2023-09-22",
+          "text": "Lovely aromatics — the citrus and floral notes jump right out of the glass. I found it slightly simple on the palate compared to the nose, which promises more than it delivers. Good with food though, especially with sushi and Japanese cuisine. At $24 retail it's decent value."
+        },
+        {
+          "id": "ver_rev_004",
+          "platform": "Vivino",
+          "author": "Franziska M.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.6,
+          "date": "2024-03-08",
+          "text": "Bemerkenswerte DOCG-Qualität. Die Mineralität dieses Vermentino erinnert mich an die besten Muscadet de Sèvre-et-Maine sur lie, aber mit deutlich mediterranem Charakter. Die Salinität und Frische sind hervorragend — ein echter Gastronomiewein. Die Nachternternote mit sur lies gibt ihm eine cremige Textur, ohne Frische zu opfern."
+        },
+        {
+          "id": "ver_rev_005",
+          "platform": "Vivino",
+          "author": "Andreas P.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.4,
+          "date": "2023-11-30",
+          "text": "Technisch sehr sauber vinifiziert. Die frühe Nachtlese bewahrt die Aromatik perfekt — man schmeckt die Entscheidung des Winzers. Säure präzise und lang, Alkohol gut integriert. Interessante Rarität."
+        },
+        {
+          "id": "ver_rev_006",
+          "platform": "Vivino",
+          "author": "Giovanni F.",
+          "country": "italy",
+          "flag": "🇮🇹",
+          "rating": 4.7,
+          "date": "2024-05-02",
+          "text": "Il Vermentino di Gallura è il re dei bianchi italiani e questo Alios ne è una delle espressioni più riuscite. Profilo aromatico preciso, sapidità gallurese inconfondibile, quel finale ammandorlato che è la firma del vitigno. Perfetto con la bottarga e i ricci di mare. La vendemmia notturna si sente: profumi integri e precisi. Ottimo lavoro Tenute Ichnos."
+        }
+      ],
+      "carignano_doc": [
+        {
+          "id": "car_rev_001",
+          "platform": "Vivino",
+          "author": "Markus L.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.8,
+          "date": "2024-04-18",
+          "text": "Außergewöhnlicher Fund! Das Carignano del Sulcis ist in Deutschland praktisch unbekannt, was ein Jammer ist. Die 60-jährigen Alberello-Reben liefern eine Konzentration und Eleganz, die ihresgleichen sucht — und das bei moderatem Alkohol. Die Tanninstruktur ist ähnlich wie bei einem jungen Barolo, aber zugänglicher."
+        },
+        {
+          "id": "car_rev_002",
+          "platform": "Vivino",
+          "author": "Helga K.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.5,
+          "date": "2024-01-22",
+          "text": "Sehr eleganter Wein, deutlich delikater als ich bei Carignan erwartet hätte. Das alte Rebmaterial und die Botte-grande-Reifung ergeben eine Komplexität ohne Überextraktion. Rote Früchte, Veilchen, eine mineralische Schieferader."
+        },
+        {
+          "id": "car_rev_003",
+          "platform": "Vivino",
+          "author": "Peter S.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.1,
+          "date": "2023-12-14",
+          "text": "Interessante Rarität. Der Wein zeigt den Charakter alter Alberello-Reben deutlich: Konzentration und Frische gleichzeitig. Was mich leicht stört ist die fehlende Konsistenz im Jahrgangsvergleich — der 2018 war kantiger. Für professionelle Einkäufer."
+        },
+        {
+          "id": "car_rev_004",
+          "platform": "Vivino",
+          "author": "Wolfgang R.",
+          "country": "germany",
+          "flag": "🇩🇪",
+          "rating": 4.6,
+          "date": "2024-03-01",
+          "text": "Dieser Wein sollte viel bekannter sein. Carignan von 60-jährigen Weinstöcken aus dem Sulcis, vinifiziert in großen Holzfässern — das Ergebnis ist ein Wein von bemerkenswerter Tiefe und Eleganz. Keine neue Eiche, kein Make-up, nur pures Terroir. Die rote Frucht ist knackig und lebendig, die Säure präzise, die Tannine seidig."
+        },
+        {
+          "id": "car_rev_005",
+          "platform": "Vivino",
+          "author": "Giulia T.",
+          "country": "italy",
+          "flag": "🇮🇹",
+          "rating": 4.7,
+          "date": "2024-02-08",
+          "text": "Il Carignano del Sulcis è il grande vino dimenticato della Sardegna e questo Mastio lo dimostra alla grande. Viti di 60 anni, alberello, cemento — la filosofia è quella giusta. Il vino ha una beva incredibile nonostante la complessità: frutto croccante, tannini vivi, finale sapido lunghissimo. Prezzo più che onesto. Se fosse toscano costerebbe il doppio."
+        },
+        {
+          "id": "car_rev_006",
+          "platform": "Vivino",
+          "author": "Roberto C.",
+          "country": "italy",
+          "flag": "🇮🇹",
+          "rating": 4.4,
+          "date": "2023-08-20",
+          "text": "Grande interpretazione del Carignano sulcitano. Il passaggio in botte grande fa la differenza rispetto alle versioni barricate: il legno supporta senza sovrastare. Unico appunto: la distribuzione è ancora molto limitata fuori dalla Sardegna. Sarebbe ora che questo vino uscisse dai confini regionali."
+        }
+      ]
+    }
+  };
+
+  // ===== TOAST =====
+  function toast(msg, type = 'info') {
+    const c = document.getElementById('toast-container');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    c.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  // ===== TABS =====
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ===== MARKET TOGGLE (localize) =====
+  document.querySelectorAll('[data-market]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-market]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      localizeMarket = btn.dataset.market;
+    });
+  });
+
+  // ===== MARKET TOGGLE (newsletter) =====
+  document.querySelectorAll('[data-nl-market]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-nl-market]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      nlMarket = btn.dataset.nlMarket;
+    });
+  });
+
+  // ===== LOAD WINES =====
+  async function loadWines() {
+    try {
+      const res = await fetch(`${API}/api/wines`);
+      const data = await res.json();
+      wines = data.wines;
+      renderWineCards();
+      if (wines.length > 0) selectWine(wines[0].id);
+    } catch (e) {
+      console.log('API Server offline, loading offline local fallback.');
+      loadStaticData();
+    }
+  }
+
+  function loadStaticData() {
+    wines = LOCAL_DB.wines;
+    renderWineCards();
+    if (wines.length > 0) {
+      selectWine(wines[0].id);
+    }
+  }
+
+  function renderWineCards() {
+    const container = document.getElementById('wine-cards-list');
+    container.innerHTML = '';
+    wines.forEach(w => {
+      const card = document.createElement('div');
+      card.className = 'wine-card';
+      card.dataset.id = w.id;
+      card.innerHTML = `
+        <div class="wine-card-name">${w.name}</div>
+        <div class="wine-card-vintage">VINTAGE ${w.vintage}</div>
+        <div class="wine-card-doc">${w.denomination}</div>
+        <div class="wine-card-price">
+          <span class="wine-card-price-val">€${w.trade_price_eur.toFixed(2)}</span>
+          <span class="wine-card-market">${w.target_markets.map(m => m === 'usa' ? '🇺🇸' : '🇩🇪').join('')}</span>
+        </div>
+      `;
+      card.addEventListener('click', () => selectWine(w.id));
+      container.appendChild(card);
+    });
+  }
+
+  function selectWine(id) {
+    selectedWineId = id;
+    document.querySelectorAll('.wine-card').forEach(c => {
+      c.classList.toggle('active', c.dataset.id === id);
+    });
+    const wine = wines.find(w => w.id === id);
+    if (wine) {
+      renderOriginalSheet(wine);
+      loadReviews(id);
+    }
+    // Reset localize output
+    document.getElementById('localize-placeholder').style.display = 'flex';
+    document.getElementById('localize-output').classList.remove('visible');
+    document.getElementById('localize-loading').classList.remove('visible');
+  }
+
+  // ===== RENDER ORIGINAL SHEET =====
+  function renderOriginalSheet(wine) {
+    const tn = wine.tasting_notes_it;
+    document.getElementById('original-content').innerHTML = `
+      <div style="margin-bottom:16px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:19px; color:var(--cream); margin-bottom:2px;">${wine.full_name}</div>
+        <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--gold);">ANNATA ${wine.vintage} · ${wine.alcohol}% VOL</div>
+      </div>
+
+      <div class="tasting-note-block">
+        <div class="tasting-note-label">Colore</div>
+        <div class="tasting-note-text">${tn.color}</div>
+      </div>
+      <div class="tasting-note-block">
+        <div class="tasting-note-label">Profumo</div>
+        <div class="tasting-note-text">${tn.nose}</div>
+      </div>
+      <div class="tasting-note-block">
+        <div class="tasting-note-label">Gusto</div>
+        <div class="tasting-note-text">${tn.palate}</div>
+      </div>
+      <div class="tasting-note-block">
+        <div class="tasting-note-label">Finale</div>
+        <div class="tasting-note-text">${tn.finish}</div>
+      </div>
+
+      <hr class="divider-sm">
+
+      <div class="wine-meta-item">
+        <span class="wine-meta-key">Vitigno</span>
+        <span class="wine-meta-val">${wine.grape}</span>
+      </div>
+      <div class="wine-meta-item">
+        <span class="wine-meta-key">Età Vigne</span>
+        <span class="wine-meta-val">${wine.vine_age_years} anni</span>
+      </div>
+      <div class="wine-meta-item">
+        <span class="wine-meta-key">Produzione</span>
+        <span class="wine-meta-val">${wine.bottles_produced.toLocaleString('it-IT')} bottiglie</span>
+      </div>
+      <div class="wine-meta-item">
+        <span class="wine-meta-key">Prezzo Trade</span>
+        <span class="wine-meta-val" style="color:var(--gold);">€${wine.trade_price_eur.toFixed(2)}</span>
+      </div>
+      <div class="wine-meta-item">
+        <span class="wine-meta-key">Invecchiamento</span>
+        <span class="wine-meta-val">fino a ${wine.aging_potential_years} anni</span>
+      </div>
+      <div class="wine-meta-item">
+        <span class="wine-meta-key">Abbinamenti</span>
+        <span class="wine-meta-val">${wine.food_pairing_it}</span>
+      </div>
+    `;
+  }
+
+  // ===== LOCALIZE =====
+  document.getElementById('btn-localize').addEventListener('click', async () => {
+    if (!selectedWineId) { toast('Seleziona prima un vino dalla sidebar', 'error'); return; }
+    const btn = document.getElementById('btn-localize');
+    btn.disabled = true;
+    document.getElementById('localize-placeholder').style.display = 'none';
+    document.getElementById('localize-output').classList.remove('visible');
+    document.getElementById('localize-loading').classList.add('visible');
+    document.getElementById('localize-output-label').textContent =
+      `Output · ${localizeMarket === 'usa' ? '🇺🇸 USA' : '🇩🇪 Germania'}`;
+
+    try {
+      const res = await fetch(`${API}/api/localize`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ wine_id: selectedWineId, market: localizeMarket })
+      });
+      const json = await res.json();
+      renderLocalize(json.data, json.source);
+    } catch (e) {
+      console.log('API error, falling back to local pre-rendered localization.');
+      const mockData = getLocalizeMock(selectedWineId, localizeMarket);
+      if (mockData) {
+        renderLocalize(mockData, 'mock-offline');
+      } else {
+        document.getElementById('localize-loading').classList.remove('visible');
+        document.getElementById('localize-placeholder').style.display = 'flex';
+        toast('Errore durante la localizzazione.', 'error');
+      }
+    }
+    btn.disabled = false;
+  });
+
+  function renderLocalize(d, source) {
+    document.getElementById('out-title').textContent = d.adapted_title;
+    document.getElementById('out-tagline').textContent = d.tagline;
+    document.getElementById('out-tasting').textContent = d.tasting_notes;
+    document.getElementById('out-story').textContent = d.storytelling_paragraph;
+    document.getElementById('out-food').textContent = d.food_pairing;
+    document.getElementById('out-label').textContent = d.label_copy;
+
+    const techList = document.getElementById('out-tech');
+    techList.innerHTML = '';
+    (d.tech_highlights || []).forEach(h => {
+      const li = document.createElement('li');
+      li.textContent = h;
+      techList.appendChild(li);
+    });
+
+    document.getElementById('localize-loading').classList.remove('visible');
+    document.getElementById('localize-output').classList.add('visible');
+    if (source === 'mock') {
+      toast('Demo: dati mock (configura GEMINI_API_KEY per output AI reale)', 'info');
+    } else if (source === 'mock-offline') {
+      toast('Modalità offline: caricati dati adattati predefiniti', 'info');
+    } else {
+      toast('Localizzazione completata con Gemini AI', 'success');
+    }
+  }
+
+  // ===== NEWSLETTER =====
+  document.getElementById('btn-newsletter').addEventListener('click', async () => {
+    if (!selectedWineId) { toast('Seleziona prima un vino dalla sidebar', 'error'); return; }
+    const btn = document.getElementById('btn-newsletter');
+    btn.disabled = true;
+    document.getElementById('nl-placeholder').style.display = 'none';
+    document.getElementById('nl-preview').style.display = 'none';
+    document.getElementById('nl-loading').classList.add('visible');
+
+    const importer = document.getElementById('nl-importer').value.trim() || 'Dear Partner';
+    const tone = document.getElementById('nl-tone').value;
+    const occasion = document.getElementById('nl-occasion').value;
+
+    try {
+      const res = await fetch(`${API}/api/newsletter`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          wine_id: selectedWineId,
+          market: nlMarket,
+          importer_name: importer,
+          tone,
+          occasion
+        })
+      });
+      const json = await res.json();
+      renderNewsletter(json.data, json.source);
+    } catch (e) {
+      console.log('API error, falling back to local newsletter generator.');
+      const mockData = getNewsletterMock(selectedWineId, nlMarket, importer, tone, occasion);
+      if (mockData) {
+        renderNewsletter(mockData, 'mock-offline');
+      } else {
+        document.getElementById('nl-loading').classList.remove('visible');
+        document.getElementById('nl-placeholder').style.display = 'flex';
+        toast('Errore durante la generazione della newsletter.', 'error');
+      }
+    }
+    btn.disabled = false;
+  });
+
+  function renderNewsletter(d, source) {
+    nlData = d;
+    document.getElementById('nl-subject').textContent = d.subject;
+    document.getElementById('nl-preheader').textContent = d.preheader;
+    document.getElementById('nl-cta-display').textContent = d.cta_text;
+
+    // Render body: convert **bold** to <strong>, \n to <br>
+    let bodyHtml = (d.body_html || '')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+    document.getElementById('nl-body').innerHTML = bodyHtml;
+
+    document.getElementById('nl-loading').classList.remove('visible');
+    document.getElementById('nl-preview').style.display = 'block';
+    if (source === 'mock') {
+      toast('Demo: dati mock (configura GEMINI_API_KEY per output AI reale)', 'info');
+    } else if (source === 'mock-offline') {
+      toast('Modalità offline: generata newsletter predefinita', 'info');
+    } else {
+      toast('Newsletter generata con Gemini AI', 'success');
+    }
+  }
+
+  // Copy newsletter
+  document.getElementById('btn-copy-nl').addEventListener('click', () => {
+    if (!nlData) return;
+    const text = `SUBJECT: ${nlData.subject}\n\n${nlData.body_html.replace(/\*\*/g, '').replace(/\n/g, '\n')}\n\n${nlData.cta_text}`;
+    navigator.clipboard.writeText(text).then(() => toast('Testo copiato negli appunti', 'success'));
+  });
+
+  // ===== LOAD REVIEWS =====
+  async function loadReviews(wineId) {
+    try {
+      const res = await fetch(`${API}/api/reviews/${wineId}`);
+      const data = await res.json();
+      currentReviews = data.reviews || [];
+      renderReviews(currentReviews);
+    } catch (e) {
+      currentReviews = LOCAL_DB.reviews[wineId] || [];
+      renderReviews(currentReviews);
+    }
+    // Reset sentiment
+    document.getElementById('sentiment-placeholder').style.display = 'flex';
+    document.getElementById('sentiment-output').classList.remove('visible');
+    document.getElementById('sentiment-loading').classList.remove('visible');
+  }
+
+  function renderReviews(reviews) {
+    const feed = document.getElementById('reviews-feed');
+    document.getElementById('reviews-count').textContent = reviews.length + ' recensioni';
+    if (!reviews.length) {
+      feed.innerHTML = '<p style="color:var(--text-muted); font-size:13px; font-style:italic;">Nessuna recensione disponibile.</p>';
+      return;
+    }
+    feed.innerHTML = '';
+    reviews.forEach(r => {
+      const stars = '★'.repeat(Math.round(r.rating)) + '☆'.repeat(5 - Math.round(r.rating));
+      const el = document.createElement('div');
+      el.className = 'review-item';
+      el.innerHTML = `
+        <div class="review-header">
+          <div class="review-author">
+            <span class="review-flag">${r.flag}</span>
+            <span class="review-name">${r.author}</span>
+            <span class="review-date">· ${r.date}</span>
+          </div>
+          <div class="review-stars">${stars} ${r.rating}</div>
+        </div>
+        <div class="review-text">${r.text}</div>
+      `;
+      feed.appendChild(el);
+    });
+  }
+
+  // ===== SENTIMENT =====
+  document.getElementById('btn-sentiment').addEventListener('click', async () => {
+    if (!selectedWineId) { toast('Seleziona prima un vino dalla sidebar', 'error'); return; }
+    const btn = document.getElementById('btn-sentiment');
+    btn.disabled = true;
+    document.getElementById('sentiment-placeholder').style.display = 'none';
+    document.getElementById('sentiment-output').classList.remove('visible');
+    document.getElementById('sentiment-loading').classList.add('visible');
+
+    try {
+      const res = await fetch(`${API}/api/sentiment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ wine_id: selectedWineId })
+      });
+      const json = await res.json();
+      handleSentimentResponse(json.data, json.source);
+    } catch (e) {
+      console.log('API error, falling back to local sentiment analysis.');
+      const mockData = getSentimentMock(selectedWineId);
+      if (mockData) {
+        handleSentimentResponse(mockData, 'mock-offline');
+      } else {
+        document.getElementById('sentiment-loading').classList.remove('visible');
+        document.getElementById('sentiment-placeholder').style.display = 'flex';
+        toast('Errore durante l\'analisi sentiment.', 'error');
+      }
+    }
+    btn.disabled = false;
+  });
+
+  function handleSentimentResponse(d, source) {
+    renderSentiment(d);
+    document.getElementById('sentiment-loading').classList.remove('visible');
+    document.getElementById('sentiment-output').classList.add('visible');
+    if (source === 'mock') {
+      toast('Demo: dati mock (configura GEMINI_API_KEY per output AI reale)', 'info');
+    } else if (source === 'mock-offline') {
+      toast('Modalità offline: caricata analisi sentiment predefinita', 'info');
+    } else {
+      toast('Analisi sentiment completata con Gemini AI', 'success');
+    }
+  }
+
+  function renderSentiment(d) {
+    // Gauge
+    document.getElementById('gauge-score').textContent = d.overall_score.toFixed(1);
+    const circumference = 352;
+    const offset = circumference - (d.overall_score / 10) * circumference;
+    setTimeout(() => {
+      document.getElementById('gauge-fill').style.strokeDashoffset = offset;
+    }, 100);
+
+    // Market split
+    document.getElementById('ms-usa').textContent = d.market_split.usa_score > 0 ? d.market_split.usa_score.toFixed(1) : '—';
+    document.getElementById('ms-de').textContent  = d.market_split.germany_score > 0 ? d.market_split.germany_score.toFixed(1) : '—';
+    document.getElementById('ms-it').textContent  = d.market_split.italy_score > 0 ? d.market_split.italy_score.toFixed(1) : '—';
+
+    // Positive themes
+    const posEl = document.getElementById('positive-themes');
+    posEl.innerHTML = '';
+    (d.positive_themes || []).forEach(t => {
+      const el = document.createElement('div');
+      el.className = 'theme-item';
+      el.innerHTML = `
+        <div class="theme-header">
+          <span class="theme-name">${t.theme}</span>
+          <span class="theme-count">${t.count}×</span>
+        </div>
+        <div class="theme-quote">${t.quote}</div>
+      `;
+      posEl.appendChild(el);
+    });
+
+    // Negative themes
+    const negEl = document.getElementById('negative-themes');
+    negEl.innerHTML = '';
+    (d.negative_themes || []).forEach(t => {
+      const el = document.createElement('div');
+      el.className = 'theme-item negative';
+      el.innerHTML = `
+        <div class="theme-header">
+          <span class="theme-name">${t.theme}</span>
+          <span class="theme-count">${t.count}×</span>
+        </div>
+        <div class="theme-quote">${t.quote}</div>
+      `;
+      negEl.appendChild(el);
+    });
+
+    // Production insights
+    const insEl = document.getElementById('production-insights');
+    insEl.innerHTML = '';
+    (d.production_insights || []).forEach(ins => {
+      const el = document.createElement('div');
+      el.className = 'insight-item';
+      el.innerHTML = `
+        <span class="priority-badge priority-${ins.priority}">${ins.priority.toUpperCase()}</span>
+        <div class="insight-content">
+          <div class="insight-text">${ins.insight}</div>
+          <div class="insight-action">${ins.action}</div>
+        </div>
+      `;
+      insEl.appendChild(el);
+    });
+
+    // Keywords
+    const kwEl = document.getElementById('top-keywords');
+    kwEl.innerHTML = '';
+    (d.top_keywords || []).forEach(kw => {
+      const chip = document.createElement('span');
+      chip.className = 'keyword-chip';
+      chip.textContent = kw;
+      kwEl.appendChild(chip);
+    });
+  }
+
+  // ===== CLIENT-SIDE MOCKS FOR OFFLINE MODE =====
+  function getLocalizeMock(wineId, market) {
+    const mocks = {
+      "cannonau_riserva": {
+        "usa": {
+          "adapted_title": "Antico Cannonau Reserve — A Wine from the Land of the Centenarians",
+          "tagline": "Born in Sardinia's Blue Zone, where ancient vines and timeless traditions craft wines as enduring as the people who tend them.",
+          "tasting_notes": "Deep ruby red with garnet hues. The nose opens with wild blackberry, myrtle berry, and dried fig — signature flavors of the sun-drenched Ogliastra hills. On the palate, velvety tannins frame ripe plum, black cherry jam, and a whisper of espresso. The finish lingers long with dark chocolate and fresh Mediterranean herbs.",
+          "food_pairing": "Dry-aged ribeye at your favorite steakhouse, slow-smoked BBQ brisket, Sunday lamb roast, hearty Italian-American braised short ribs, aged Parmigiano-Reggiano.",
+          "storytelling_paragraph": "The Ogliastra region of Sardinia is one of only five Blue Zones on Earth — places where people routinely live past 100. The Sechi family has been tending these ancient granite hillsides since 1932, four generations pouring their soul into every bottle. The 45-year-old Cannonau vines here don't just produce wine; they express a philosophy of patience, quality, and deep respect for the land. 'Antico' — meaning 'ancient' — is their finest expression: a Reserve wine that carries the longevity of the people and the land into every glass.",
+          "label_copy": "Four generations. One Blue Zone. Sardinia's most celebrated Cannonau Reserve.",
+          "tech_highlights": [
+            "14.5% ABV — full-bodied and structured",
+            "Aged 18 months in French oak + 12 months bottle rest",
+            "Only 8,000 bottles produced — limited allocation",
+            "Drinking window: now through 2034"
+          ]
+        },
+        "germany": {
+          "adapted_title": "Antico — Cannonau di Sardegna DOC Riserva",
+          "tagline": "Granit, Meereswind und vier Generationen Können: der tiefste Ausdruck des ogliastresischen Terroirs.",
+          "tasting_notes": "Tiefes Rubinrot mit Granatnuancen. Die Nase zeigt dichte Aromatik aus schwarzen Waldbeeren, Lakritze und mediterranen Kräutern (Myrte, Lentiscus). Am Gaumen dichtes, seidiges Tanningerüst — vergleichbar einem großen Châteauneuf-du-Pape, jedoch mit unverkennbarer sardischer Salzmineralität. Der Abgang ist außergewöhnlich lang, mit Kakao und wilder Minze.",
+          "food_pairing": "Wildragout mit Preiselbeeren, geschmortes Lamm mit Rosmarin, Rinderschmorbraten, kräftiger Hartkäse (Pecorino stagionato, Comté), dunkle Schokoladenspezialitäten.",
+          "storytelling_paragraph": "Die Tenute Ichnos liegt in Jerzu, Ogliastra — einem der wenigen Gebiete der Welt, in denen der Granit des Grundgebirges auf 350 bis 620 Metern Höhe einen einzigartigen Terroir-Ausdruck schafft. Die tägliche Temperaturschwankung von 15–18°C sorgt für perfekte Aromatik und Säurestruktur. Mit einem Ertrag von nur 28 hl/ha und 45-jährigen Rebstöcken erzeugt Familie Sechi seit 1932 Weine, die die Langlebigkeit ihres Landes widerspiegeln — Ogliastra ist eine der fünf Blue Zones der Erde. Der 'Antico' 2019 zeigt seine optimale Trinkreife zwischen 2026 und 2034.",
+          "label_copy": "Granit-Terroir · 45-jährige Reben · 18 Monate Barrique · Trinkreife bis 2034.",
+          "tech_highlights": [
+            "Alkohol: 14,5 % vol.",
+            "Ertrag: 28 hl/ha — Konzentration durch natürliche Limitierung",
+            "Rebenalter: 45 Jahre — komplexere Polyphenolstruktur",
+            "Reifung: 18 Monate Barrique (30% neu) + 12 Monate Flasche",
+            "Lagerpotenzial: optimal 2026–2034, maximal bis 2038"
+          ]
+        }
+      },
+      "vermentino_docg": {
+        "usa": {
+          "adapted_title": "Alios Vermentino — Sardinia's Crown Jewel White",
+          "tagline": "Harvested by night on ancient Mediterranean granite, this DOCG white is the ocean breeze in a glass.",
+          "tasting_notes": "Bright straw yellow with vivid green reflections. Explosive aromatics: grapefruit, bergamot, white peach, and sea-washed pebbles. The palate is alive with salinity and citrus zest, finishing with a distinctive bitter almond signature unique to this ancient Sardinian grape variety.",
+          "food_pairing": "Grilled jumbo shrimp, seafood towers, fresh oysters on the half shell, Thai green curry, light ceviche, sushi and sashimi platters.",
+          "storytelling_paragraph": "Vermentino di Gallura is the only DOCG white wine from Sardinia — Italy's most rigorous quality designation. Tenute Ichnos' 'Alios' is harvested at night to protect its precious aromatics from the Mediterranean heat, then aged on its fine lees for complexity and texture. The result is a white wine with serious personality: salty, vivid, and utterly unique. If you love Sauvignon Blanc, Chablis, or Albariño, 'Alios' will become your new obsession.",
+          "label_copy": "Italy's only DOCG white from Sardinia. Night-harvested for pure, unforgettable aromatics.",
+          "tech_highlights": [
+            "13% ABV — elegant and food-friendly",
+            "Night harvest preserves full aromatic profile",
+            "4 months sur lies — extra texture and complexity",
+            "Best enjoyed: 2023–2026"
+          ]
+        },
+        "germany": {
+          "adapted_title": "Alios — Vermentino di Gallura DOCG",
+          "tagline": "Nachtlese auf sardischem Granit: Präzision, Salinität und mediterrane Frische in ihrer reinsten Form.",
+          "tasting_notes": "Helles Strohgelb mit lebhaften Grünreflexen. Aromatisch präzise: Grapefruit, Bergamotte, Weißdorn, Kräuter der Macchia. Am Gaumen erinnert die Säurestruktur an einen Mosel-Riesling Spätlese, jedoch mit deutlich mediterranem, salinitätsreichem Charakter. Die sur-lies-Reifung gibt eine cremige Textur ohne Frischeopfer. Mineralischer, leicht bittermandeliger Abgang — typisch für die Gallura-DOCG.",
+          "food_pairing": "Nordseeaustern und Meeresfrüchte, Zanderfilet mit Kapernbutter, frischer Ziegenkäse, leichtes Ceviche, gedämpfter Steinbutt.",
+          "storytelling_paragraph": "Der Vermentino di Gallura ist die einzige DOCG-Weißweinkategorie Sardiniens — Italiens strengste Qualitätskategorie. Tenute Ichnos' Alios entsteht aus Nachtlese (fine agosto/settembre), um die flüchtigen Aromastoffe zu schonen, gefolgt von 4 Monaten auf den feinen Hefen mit wöchentlichem Bâtonnage. Das Ergebnis: ein technisch tadelloser Wein mit außergewöhnlicher Mineralität und Frische. Für Liebhaber von Burgund-Weißweinen oder elsässischem Riesling ein unverzichtbarer Entdeckungswein.",
+          "label_copy": "DOCG Gallura · Nachtlese · sur lies · Granit-Terroir · trinkreif 2023–2026.",
+          "tech_highlights": [
+            "Alkohol: 13,0 % vol.",
+            "Nachtlese Ende August — Schutz der Aromaintegrität",
+            "4 Monate sur lies mit Bâtonnage — Textur und Komplexität",
+            "Trinkreife: optimal jetzt bis 2026"
+          ]
+        }
+      },
+      "carignano_doc": {
+        "usa": {
+          "adapted_title": "Mastio Carignan — Sardinia's Old Vines Secret",
+          "tagline": "Sixty-year-old vines tell no lies — only pure fruit, ancient soil, and the quiet wisdom of centuries.",
+          "tasting_notes": "Vivid ruby with violet flashes. Bright red berry fruit — raspberry, pomegranate, fresh cherry — with lavender and wild herbs. The palate is energetic and precise, with silky tannins from 60-year-old bush vines. A wine of joy and depth in equal measure.",
+          "food_pairing": "Wood-fired pizza, charcuterie boards, roasted pork tenderloin, mushroom risotto, medium-aged sheep's milk cheese.",
+          "storytelling_paragraph": "When grapevines are trained as individual bushes — the ancient 'alberello' method — and left to grow for 60 years, something extraordinary happens. Their roots reach deep into Sardinian volcanic soil, drawing minerals and character that younger vines simply cannot. Mastio is Tenute Ichnos' love letter to this tradition: a wine of remarkable elegance and approachability, produced from some of the oldest Carignan vines in Italy.",
+          "label_copy": "60-year-old bush vines. No new oak. Pure Sardinian soul.",
+          "tech_highlights": [
+            "13.5% ABV — balanced and elegant",
+            "Aged in large Slavonian oak barrels — zero new oak influence",
+            "60-year-old alberello (bush-trained) vines",
+            "Only 6,000 bottles — a true collector's wine"
+          ]
+        },
+        "germany": {
+          "adapted_title": "Mastio — Carignano del Sulcis DOC",
+          "tagline": "60-jährige Alberello-Reben, großes Holz, Null Kompromisse — Sardiniens eleganteste Rarität.",
+          "tasting_notes": "Lebhaftes Rubinrot mit violetten Reflexen. Nase: rote Früchte (Kirsche, Himbeere, Granatapfel), Veilchen, Lavendel, ein Hauch von Schiefer. Am Gaumen elegant und dynamisch — ähnlich einem Burgund oder einem feinen Pinot Noir aus dem Elsass, jedoch mit wärmerem Fruchtprofil. Tannine seidig und präzise, Säure knackig und lang.",
+          "food_pairing": "Geschmorter Lammrücken mit Kräutern, Wildschweingulasch, halbgereifter Schafskäse, Antipasti-Platten, leichte Pasta mit Tomatensauce.",
+          "storytelling_paragraph": "Das Sulcis im Südwesten Sardiniens beherbergt einige der ältesten Alberello-gepflanzten Carignano-Reben der Welt. Tenute Ichnos' 'Mastio' stammt aus 60-jährigen Rebstöcken con un Ertrag von nur 22 hl/ha. Die Vinifikation erfolgt in Zementsektoren ohne Temperatursimulation, die Reifung in 50-hl-Slavonia-Botti — kein neues Holz, keine Überextraktion. Das Ergebnis ist ein Wein von seltener Eleganz und Trinkfreude. Lagerpotenzial 2025–2030.",
+          "label_copy": "60 Jahre Alberello · Zement · Slavonia-Botte · Lagerpotenzial bis 2030.",
+          "tech_highlights": [
+            "Alkohol: 13,5 % vol.",
+            "Ertrag: 22 hl/ha — extreme Konzentration alter Reben",
+            "Rebenalter: 60 Jahre — Alberello-Erziehung",
+            "Reifung: 12 Monate Slavonia-Botte (50 hl)",
+            "Lagerpotenzial: optimal 2025–2030"
+          ]
+        }
+      }
+    };
+    return mocks[wineId]?.[market] || null;
+  }
+
+  function getNewsletterMock(wineId, market, importer, tone, occasion) {
+    const wine = LOCAL_DB.wines.find(w => w.id === wineId);
+    if (!wine) return null;
+
+    if (market === "usa") {
+      const occasionSubjects = {
+        "catalog": `Introducing Tenute Ichnos — Sardinia's Hidden Gem for Your Portfolio`,
+        "harvest": `2023 Harvest Report — Exceptional Year at Tenute Ichnos, Sardinia`,
+        "seasonal": `Spring Allocation Available — Tenute Ichnos Limited Releases`,
+      };
+      const subject = occasionSubjects[occasion] || occasionSubjects["catalog"];
+      return {
+        "subject": subject,
+        "preheader": "A four-generation Sardinian winery from one of Earth's five Blue Zones.",
+        "body_html": `Dear ${importer},\n\nI hope this message finds you well. My name is Marco Sechi, and I represent **Tenute Ichnos**, a family winery in **Jerzu, Ogliastra** — the heart of Sardinia's legendary Blue Zone, one of only five places on Earth where people routinely live past 100.\n\nWe have been cultivating our 45 hectares of ancient granite hillsides since **1932**, and today I am delighted to introduce you to our flagship wine: **${wine.full_name}, ${wine.vintage}**.\n\nThis is a wine that tells the story of our land. At **$${wine.trade_price_eur.toFixed(2)} trade price per bottle**, it represents extraordinary value for a wine of this heritage and quality — ${wine.aging_potential_years} years aging potential, only **${wine.bottles_produced.toLocaleString('en-US')} bottles produced**.\n\nWe are currently looking for **exclusive import partners** in the United States who share our passion for authentic, family-produced Italian wines. Our wines have been discovered by leading sommeliers and are generating significant buzz among wine enthusiasts on platforms like Vivino.\n\nI would be delighted to arrange a complimentary sample shipment and discuss allocation terms. Our export manager will be attending **Vinexpo New York** this spring and would welcome the opportunity to meet.\n\nWarm regards,\n**Marco Sechi**\nExport Director, Tenute Ichnos\nJerzu, Ogliastra — Sardegna, Italy`,
+        "cta_text": "Request Your Sample Allocation"
+      };
+    } else { // germany
+      const occasionSubjects = {
+        "catalog": `Tenute Ichnos — Sardiniens außergewöhnlichste Erzeugnisse für Ihr Portfolio`,
+        "harvest": `Erntebericht 2023 — Außergewöhnlicher Jahrgang bei Tenute Ichnos`,
+        "seasonal": `Frühjahrsallokation verfügbar — Tenute Ichnos limitierte Weine`,
+      };
+      const subject = occasionSubjects[occasion] || occasionSubjects["catalog"];
+      return {
+        "subject": subject,
+        "preheader": "Vier Generationen, 45 Hektar Granit-Terroir, Blue Zone Ogliastra.",
+        "body_html": `Sehr geehrte Damen und Herren, liebe/r ${importer},\n\nmein Name ist Marco Sechi, und ich vertrete **Tenute Ichnos**, ein Familienweingut in **Jerzu, Ogliastra** — im Herzen einer der Silicon Valleys der Langlebigkeit, wo Menschen regelmäßig über 100 Jahre alt werden.\n\nSeit **1932** bewirtschaften wir 45 Hektar auf 350–620 Metern Höhe im ogliastresischen Granit-Gebirge. Heute möchte ich Ihnen unseren Flaggschiff-Wein vorstellen: **${wine.full_name}, Jahrgang ${wine.vintage}**.\n\nDieser Wein entsteht aus **${wine.vine_age_years}-jährigen Rebstöcken** bei einem Ertrag von nur **${wine.yield_hl_ha} hl/ha** — eine natürliche Konzentration, die den Charakter del terroir widerspiegelt. Der **Handelspreis beträgt €${wine.trade_price_eur.toFixed(2)} pro Flasche** bei einer Produktion von nur **${wine.bottles_produced.toLocaleString('de-DE')} Flaschen**.\n\nWir suchen **qualifizierte Importpartner** im deutschsprachigen Raum con esperienza nel settore premium. Invieremo volentieri campioni di degustazione gratuiti.\n\nMit freundlichen Grüßen,\n**Marco Sechi**\nExportleiter, Tenute Ichnos\nJerzu, Ogliastra — Sardinien, Italien`,
+        "cta_text": "Jetzt Verkostungsmuster anfordern"
+      };
+    }
+  }
+
+  function getSentimentMock(wineId) {
+    const mocks = {
+      "cannonau_riserva": {
+        "overall_score": 8.7,
+        "positive_themes": [
+          {
+            "theme": "Qualità e complessità aromatica eccezionale",
+            "count": 6,
+            "quote": "Absolutely stunning Cannonau… The wine has this incredible depth — dark berries, leather, a hint of Mediterranean herbs."
+          },
+          {
+            "theme": "Eccellente rapporto qualità-prezzo vs. competitor internazionali",
+            "count": 5,
+            "quote": "At this price point it absolutely destroys many Napa Cabs I pay twice as much for."
+          },
+          {
+            "theme": "Struttura tannica superiore e potenziale di invecchiamento",
+            "count": 4,
+            "quote": "Lagerpotenzial schätze ich auf 10–12 Jahre problemlos."
+          }
+        ],
+        "negative_themes": [
+          {
+            "theme": "Eccessiva influenza del legno (barrique troppo presente)",
+            "count": 3,
+            "quote": "The oak is slightly too dominant for my taste — it somewhat muffles the terroir character."
+          },
+          {
+            "theme": "Design dell'etichetta datato",
+            "count": 2,
+            "quote": "Das Etikett wirkt leider etwas veraltet — hier potrebbe la Tenute Ichnos modernizzare."
+          }
+        ],
+        "production_insights": [
+          {
+            "insight": "La percentuale di legno nuovo (30%) copre leggermente la mineralità tipica del granito sardo.",
+            "priority": "alta",
+            "action": "Ridurre l'uso di barrique nuove favorendo botti grandi per preservare l'integrità del vitigno."
+          },
+          {
+            "insight": "Mancanza di schede tecniche professionali multilingue sul retro.",
+            "priority": "alta",
+            "action": "Introdurre un QR code con link a schede tecniche complete in EN/DE."
+          }
+        ],
+        "market_split": {"usa_score": 8.4, "germany_score": 8.9, "italy_score": 9.1},
+        "top_keywords": ["tannini setosi", "mineralità", "barrique", "Blue Zone", "longevità", "Ogliastra"]
+      },
+      "vermentino_docg": {
+        "overall_score": 8.5,
+        "positive_themes": [
+          {
+            "theme": "Profilo aromatico eccezionale e mineralità salmastra unica",
+            "count": 5,
+            "quote": "The aroma alone — citrus, white flowers, wild herbs — transports you to the Mediterranean coast."
+          },
+          {
+            "theme": "Perfetto per abbinamenti con pesce e crudi di mare",
+            "count": 4,
+            "quote": "Paired it with grilled shrimp and a light ceviche at our summer cookout and it was perfect."
+          }
+        ],
+        "negative_themes": [
+          {
+            "theme": "Palato meno complesso rispetto al naso promettente",
+            "count": 2,
+            "quote": "I found it slightly simple on the palate compared to the nose."
+          }
+        ],
+        "production_insights": [
+          {
+            "insight": "Il palato è descritto come più semplice rispetto al bouquet olfattivo.",
+            "priority": "media",
+            "action": "Aumentare il periodo di affinamento sur lies e intensificare i bâtonnage."
+          }
+        ],
+        "market_split": {"usa_score": 8.1, "germany_score": 9.0, "italy_score": 9.2},
+        "top_keywords": ["mineralità", "agrumi", "salinità", "sur lies", "freschezza", "seafood"]
+      },
+      "carignano_doc": {
+        "overall_score": 8.8,
+        "positive_themes": [
+          {
+            "theme": "Eleganza e bevibilità sorprendenti",
+            "count": 5,
+            "quote": "Eleganz und Trinkfreude, die Liebhaber von Burgund und Norditalien ansprechen wird."
+          },
+          {
+            "theme": "Concentrazione naturale da vigne vecchie ad alberello",
+            "count": 4,
+            "quote": "60-jährige Alberello-Reben liefern eine Konzentration und Eleganz, die ihresgleichen sucht."
+          }
+        ],
+        "negative_themes": [
+          {
+            "theme": "Difficoltà di reperibilità sui mercati esteri",
+            "count": 2,
+            "quote": "Der Vertrieb in Deutschland ist noch sehr sporadisch."
+          }
+        ],
+        "production_insights": [
+          {
+            "insight": "Grande potenziale commerciale limitato solo dalla distribuzione logistica.",
+            "priority": "alta",
+            "action": "Selezionare importatori dedicati per il settore HoReCa in Germania settentrionale."
+          }
+        ],
+        "market_split": {"usa_score": 0.0, "germany_score": 8.8, "italy_score": 8.9},
+        "top_keywords": ["Alberello", "vigne vecchie", "Carignano", "Sulcis", "eleganza"]
+      }
+    };
+    return mocks[wineId] || null;
+  }
+
+  // ===== INIT =====
+  loadWines();
+</script>
+</body>
+</html>

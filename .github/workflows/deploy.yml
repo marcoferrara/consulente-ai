@@ -36,8 +36,10 @@ jobs:
           cp assets/rebranding/logo_aijo_ai_nav.webp _site/assets/rebranding/
           cp assets/portfolio.css assets/portfolio.js assets/nav.js _site/assets/
           mkdir -p _site/portfolio && cp portfolio/index.html _site/portfolio/
+          mkdir -p _site/assets/chi-sono && cp assets/chi-sono/marco-ferrara.jpg assets/chi-sono/marco-ferrara.webp _site/assets/chi-sono/
 
           for page in \
+            chi-sono \
             integrare-intelligenza-artificiale-azienda \
             intelligenza-artificiale-cagliari \
             intelligenza-artificiale-sassari \

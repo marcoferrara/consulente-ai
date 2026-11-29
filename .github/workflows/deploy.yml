@@ -30,7 +30,7 @@ jobs:
       - name: Prepara i soli file pubblici
         run: |
           mkdir -p _site/assets/rebranding
-          cp index.html privacy.html favicon.svg CNAME robots.txt sitemap.xml _site/
+          cp index.html privacy.html favicon.svg CNAME robots.txt sitemap.xml llms.txt _site/
           cp assets/cookie-consent.css assets/cookie-consent.js assets/seo-pages.css _site/assets/
           cp assets/rebranding/logo_aijo_ai.png assets/rebranding/logo_aijo_ai_cutout.png _site/assets/rebranding/
           cp assets/rebranding/logo_aijo_ai_nav.webp _site/assets/rebranding/

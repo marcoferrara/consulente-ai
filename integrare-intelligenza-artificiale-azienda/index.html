@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Come Integrare l'Intelligenza Artificiale in Azienda: Guida Pratica | Aijò</title>
+  <title>Come integrare l'AI in azienda: guida pratica per PMI | AIjò</title>
   <meta name="description"
     content="Come integrare l'intelligenza artificiale in azienda: da dove iniziare, fasi, costi ed errori da evitare. Guida pratica per PMI di un consulente AI in Sardegna.">
 
@@ -17,7 +17,7 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Come Integrare l'Intelligenza Artificiale in Azienda: Guida Pratica" />
+  <meta property="og:title" content="Come integrare l'AI in azienda: guida pratica per PMI" />
   <meta property="og:description"
     content="Da dove iniziare, fasi, costi ed errori da evitare per integrare l'AI nei processi della tua azienda." />
   <meta property="og:url" content="https://www.aijo-consulenteai.it/integrare-intelligenza-artificiale-azienda/" />
@@ -33,7 +33,14 @@
     "headline": "Come integrare l'intelligenza artificiale in azienda: guida pratica",
     "description": "Guida pratica per integrare l'intelligenza artificiale nei processi aziendali: da dove iniziare, fasi, costi ed errori da evitare.",
     "image": "https://www.aijo-consulenteai.it/assets/rebranding/logo_aijo_ai.png",
-    "author": { "@type": "Organization", "name": "Aijò" },
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.aijo-consulenteai.it/chi-sono/#marco-ferrara",
+      "name": "Marco Ferrara",
+      "url": "https://www.aijo-consulenteai.it/chi-sono/"
+    },
+    "dateModified": "2026-11-29",
+    "inLanguage": "it-IT",
     "publisher": {
       "@type": "Organization",
       "name": "Aijò",
@@ -69,7 +76,7 @@
       {
         "@type": "Question",
         "name": "Quanto costa integrare l'AI in una PMI?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Molto meno di quanto si pensi. Diversi strumenti hanno costi mensili contenuti e molte automazioni si ripagano in pochi mesi con il tempo risparmiato. La chiave è procedere per fasi, misurando il ritorno prima di scalare." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Dipende dal processo da migliorare, dallo stato dei dati e dagli strumenti scelti. Per questo si parte da un solo caso d'uso circoscritto, con un budget definito prima di iniziare e un risultato da misurare: si estende il progetto solo se il ritorno c'è." }
       },
       {
         "@type": "Question",
@@ -101,6 +108,83 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="/assets/seo-pages.css">
+
+  <!-- Stili specifici della guida -->
+  <style>
+    /* Firma dell'autore sotto il titolo */
+    .byline {
+      font-size: .95rem;
+      color: var(--muted);
+      margin: -1rem 0 2.2rem;
+      position: relative;
+    }
+
+    .byline a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    /* Definizione in apertura, facile da citare */
+    .in-breve {
+      border: 1px solid var(--gold-border);
+      border-left: 3px solid var(--gold);
+      background: var(--gold-glow);
+      padding: 1.6rem 1.8rem;
+    }
+
+    .in-breve .section-label {
+      margin-bottom: .8rem;
+    }
+
+    .in-breve p {
+      margin: 0;
+    }
+
+    /* Tabella dell'esempio con i numeri */
+    .calc {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 1.02rem;
+    }
+
+    .calc th,
+    .calc td {
+      text-align: left;
+      padding: .75rem 1rem;
+      border-bottom: 1px solid rgba(200, 167, 107, .15);
+    }
+
+    .calc th {
+      font-weight: 500;
+      color: var(--gold);
+      font-size: .85rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .calc td:last-child,
+    .calc th:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .calc tr.tot td {
+      color: var(--gold);
+      font-weight: 500;
+      border-bottom: 0;
+    }
+
+    .fonte {
+      font-size: .9rem !important;
+      color: var(--dim) !important;
+    }
+
+    .fonte a {
+      color: var(--muted);
+    }
+  </style>
 </head>
 
 <body>
@@ -135,20 +219,39 @@
       <p class="lead">Una guida concreta per imprenditori e manager: da dove iniziare, quali fasi seguire, quanto costa
         davvero e quali errori evitare. Senza buzzword, senza promesse vuote — il metodo che applico ogni giorno con le
         PMI in Sardegna.</p>
+      <p class="byline">Di <a href="/chi-sono/">Marco Ferrara</a>, consulente AI &middot; Aggiornata il 29 novembre 2026</p>
       <a href="/#contatto" class="btn-primary">Prima consulenza gratuita</a>
     </header>
   </div>
+
+  <!-- IN BREVE: definizione in apertura -->
+  <section class="block">
+    <div class="wrap">
+      <div class="in-breve">
+        <div class="section-label">In breve</div>
+        <p>Integrare l'intelligenza artificiale in azienda significa usare strumenti di AI <strong>dentro processi che
+          esistono già</strong> (rispondere ai clienti, gestire documenti, preparare preventivi, leggere i dati) per
+          ridurre tempi ed errori. In una PMI si procede per gradi: si sceglie un processo, si misura com'è oggi, si
+          introduce lo strumento e si verifica il risultato prima di estenderlo ad altro.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- PERCHE -->
   <section class="block">
     <div class="wrap">
       <h2>Perché integrare l'AI <em>adesso</em></h2>
-      <p>L'intelligenza artificiale non è più il futuro: è uno strumento di lavoro disponibile oggi, anche per la piccola
-        impresa. Le grandi aziende l'hanno già integrata nei processi; il vantaggio competitivo, ormai, sta nel
-        <strong>come</strong> e nel <strong>quando</strong> la adotti, non nel <em>se</em>.</p>
-      <p>Il rischio non è "esagerare con la tecnologia", ma restare fermi mentre i concorrenti riducono tempi e costi.
-        La buona notizia è che integrare l'AI non richiede stravolgimenti: si parte da un singolo processo e si cresce
-        per passi misurabili.</p>
+      <p>In Italia l'adozione è raddoppiata in un anno: nel 2025 usa almeno una tecnologia di intelligenza artificiale
+        il <strong>16,4% delle imprese con almeno 10 addetti</strong>, contro l'8,2% del 2024. Tra le grandi imprese la
+        quota è del <strong>53,1%</strong>, tra le PMI del <strong>15,7%</strong>. Il divario con le grandi aziende è
+        ancora ampio, ma si sta chiudendo in fretta.</p>
+      <p>Chi ci ha pensato senza partire indica come ostacoli soprattutto la <strong>mancanza di competenze
+        (58,6%)</strong>, la scarsa chiarezza delle norme (47,3%), dati insufficienti o di bassa qualità (45,2%) e i
+        costi (43,0%). Sono esattamente i punti che un percorso graduale affronta: si parte da un solo processo, con
+        dati già disponibili e un budget definito.</p>
+      <p class="fonte">Fonte: Istat, <a href="https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2025/"
+          target="_blank" rel="noopener">Imprese e ICT, anno 2025</a>, comunicato del 15 dicembre 2025. Gli ostacoli
+        si riferiscono alle imprese che hanno valutato l'AI senza adottarla.</p>
     </div>
   </section>
 
@@ -228,6 +331,31 @@
     </div>
   </section>
 
+  <!-- ESEMPIO CON I NUMERI -->
+  <section class="block">
+    <div class="wrap">
+      <h2>Un esempio con i <em>numeri</em></h2>
+      <p>Un ufficio riceve <strong>40 richieste via email al giorno</strong> (informazioni, preventivi, disponibilità)
+        e ognuna richiede in media 5 minuti per leggerla, cercare i dati e scrivere la risposta. Un assistente AI
+        prepara la bozza con i dati già inseriti; la persona controlla, corregge se serve e invia in circa 1,5
+        minuti.</p>
+      <table class="calc">
+        <thead>
+          <tr><th>Voce</th><th>Al giorno</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Oggi: 40 richieste &times; 5 minuti</td><td>200 min (3 h 20)</td></tr>
+          <tr><td>Con l'assistente: 40 richieste &times; 1,5 minuti</td><td>60 min (1 h)</td></tr>
+          <tr class="tot"><td>Tempo liberato</td><td>140 min (2 h 20)</td></tr>
+        </tbody>
+      </table>
+      <p>Su 20 giorni lavorativi sono circa <strong>46 ore al mese</strong> restituite al lavoro che richiede davvero
+        una persona: seguire i clienti, chiudere le vendite, organizzare. È un calcolo di esempio, non un risultato
+        garantito: i valori reali si misurano nell'audit iniziale, ed è proprio questo confronto
+        <em>prima/dopo</em> che decide se estendere il progetto.</p>
+    </div>
+  </section>
+
   <!-- ESEMPI PER SETTORE -->
   <section class="block">
     <div class="wrap">
@@ -301,8 +429,9 @@
       </div>
       <div class="faq-item">
         <h3>Quanto costa integrare l'AI in una PMI?</h3>
-        <p>Molto meno di quanto si pensi. Diversi strumenti hanno costi mensili contenuti e molte automazioni si ripagano
-          in pochi mesi con il tempo risparmiato. La chiave è procedere per fasi, misurando il ritorno prima di scalare.</p>
+        <p>Dipende dal processo da migliorare, dallo stato dei dati e dagli strumenti scelti. Per questo si parte da
+          un solo caso d'uso circoscritto, con un budget definito prima di iniziare e un risultato da misurare: si
+          estende il progetto solo se il ritorno c'è.</p>
       </div>
       <div class="faq-item">
         <h3>Quanto tempo serve per vedere i primi risultati?</h3>
@@ -340,6 +469,8 @@
         <a href="/intelligenza-artificiale-nuoro/">Consulente AI a Nuoro &rarr;</a>
         <a href="/#servizi">Tutti i servizi &rarr;</a>
         <a href="/#processo">Il mio metodo &rarr;</a>
+        <a href="/portfolio/">Portfolio e prototipi &rarr;</a>
+        <a href="/chi-sono/">Chi sono &rarr;</a>
       </div>
     </div>
   </section>

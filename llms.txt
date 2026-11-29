@@ -1,0 +1,39 @@
+# AIjò — Consulente AI in Sardegna
+
+> AIjò è lo studio di consulenza sull'intelligenza artificiale di Marco Ferrara, con sede ad Assemini (Cagliari). Aiuta piccole e medie imprese, attività locali e professionisti in Sardegna a integrare l'AI nei processi di lavoro: analisi dei processi, assistenti conversazionali, automazioni, formazione del team. Prima consulenza gratuita.
+
+Informazioni chiave:
+
+- Titolare: Marco Ferrara, consulente AI e automazione dei processi. Prima dell'AI ha lavorato per circa vent'anni in vendita B2B, logistica e processi, assistenza tecnica e gestione di filiali.
+- Sede: Assemini (CA), Sardegna, Italia. Partita IVA 04242750927.
+- Area servita: tutta la Sardegna, in particolare Cagliari, Sassari, Olbia, Oristano e Nuoro. Incontri di persona o da remoto.
+- Contatti: info@aijo-consulenteai.it, +39 347 1645716.
+- Metodo in quattro fasi: audit dei processi, scelta di un solo caso d'uso, implementazione e integrazione con i sistemi esistenti, formazione e crescita graduale.
+- I progetti del portfolio sono presentati in forma anonima; le demo usano aziende e dati fittizi.
+
+## Pagine principali
+
+- [Home](https://www.aijo-consulenteai.it/): servizi, approccio, territorio e contatti
+- [Chi sono](https://www.aijo-consulenteai.it/chi-sono/): chi è Marco Ferrara, percorso professionale, metodo e valori
+- [Portfolio](https://www.aijo-consulenteai.it/portfolio/): progetti anonimi e prototipi interattivi per turismo, agroalimentare, studi professionali, artigianato e logistica
+- [Guida: come integrare l'AI in azienda](https://www.aijo-consulenteai.it/integrare-intelligenza-artificiale-azienda/): fasi, esempi per settore, costi, errori da evitare e checklist per PMI
+
+## Servizi
+
+- Strategia e roadmap AI: analisi dei processi e piano di adozione con priorità chiare
+- Implementazione AI: assistenti conversazionali (chat e voce), automazione dei flussi di lavoro, integrazione con gestionale, email e CRM
+- Formazione del team: percorsi pratici per usare gli strumenti di AI generativa in autonomia
+- AI per marketing e dati: contenuti, gestione dei contatti e lettura dei dati
+
+## Consulenza AI per città
+
+- [Cagliari](https://www.aijo-consulenteai.it/intelligenza-artificiale-cagliari/)
+- [Sassari](https://www.aijo-consulenteai.it/intelligenza-artificiale-sassari/)
+- [Olbia e Gallura](https://www.aijo-consulenteai.it/intelligenza-artificiale-olbia/)
+- [Oristano](https://www.aijo-consulenteai.it/intelligenza-artificiale-oristano/)
+- [Nuoro e Barbagia](https://www.aijo-consulenteai.it/intelligenza-artificiale-nuoro/)
+
+## Optional
+
+- [Privacy e cookie](https://www.aijo-consulenteai.it/privacy.html)
+- [Sitemap](https://www.aijo-consulenteai.it/sitemap.xml)

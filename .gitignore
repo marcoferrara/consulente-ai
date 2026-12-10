@@ -20,3 +20,18 @@ Thumbs.db
 # Lavoro temporaneo, non pubblicare
 output/
 tmp/
+
+# File interni e dati riservati (pulizia 2026-12-10): mai nel repo pubblico
+secrets/
+progetti/
+CLAUDE.md
+**/CLAUDE.md
+strategia_marketing/
+seo_checklist_post_deploy.md
+.claude/
+STATO_AGENZIA.md
+*.zip
+*.docx
+leads.json
+calls.json
+uploads/
